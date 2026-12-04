@@ -1,3 +1,10 @@
+
+# useful internal function
+function exists() {
+	 command -v "${1}" > /dev/null 2>&1
+}
+
+
 # provides the ability to change the current working directory when exiting Yazi
 function y() {
 	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
