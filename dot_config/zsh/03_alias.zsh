@@ -34,39 +34,10 @@ if exists eza ; then
     alias tree="ls --tree"
 fi
 
-{{ if eq .osid "arch" -}}
-
-# Arch specific
-alias rmpkg="sudo pacman -Rsn"
-alias cleanch="sudo pacman -Scc"
-alias fixpacman="sudo rm /var/lib/pacman/db.lck"
-alias upd="sudo pacman -Syu && paru -Syu"
-
-# Cleanup orphaned packages
-alias cln="pacman -Qtdq | sudo pacman -Rns -"
-
-# Recent Installed Packages
-alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl"
-
-{{ else if eq .osid "debian" -}}
-
-# Debian specific
-alias fd="fdfind"
-alias upd="sudo apt update && sudo apt upgrade"
-alias cln="sudo apt autoremove --purge"
-
-{{ else if eq .osid "gentoo" -}}
-# Gentoo specific
-alias upd='sudo emerge --sync && sudo emerge --ask --update --deep --changed-use --with-bdeps=y --usepkg --getbinpkg @world'
-alias cln="sudo emerge --ask --depclean"
-
-{{ end -}}
-
 # Specifically for kitty
 if [[ $TERM == "xterm-kitty" ]]; then
-    alias sshk="kitty +kitten ssh"
-    # I dont want to messa round with it
-    alias ssht="TERM=xterm-256color ssh"
+    # I had a lot of issues with xterm-kitty
+    alias ssh="TERM=xterm-256color ssh"
     alias clear="clear -T xterm-256color"
     alias icat="kitten icat"
 fi
